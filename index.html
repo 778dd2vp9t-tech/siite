@@ -3,44 +3,135 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f6f4ef">
 <title>SiteBasta Build</title>
 <style>
+:root{--bg:#f6f4ef;--paper:#fff;--ink:#292820;--muted:#898579;--line:#e9e5dc;--gold:#b3945b;--green:#547b60;--red:#a45e55;--shadow:0 12px 35px rgba(42,38,28,.045)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f5f3ee;color:#292820}
-header{padding:25px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e5e0d6}
-.logo{font-size:23px;font-weight:700;letter-spacing:-1px}
-.logo span{color:#b3945b}
-main{max-width:1100px;margin:55px auto;padding:0 22px}
-h1{font-size:36px;margin-bottom:12px}
-.sub{color:#858176;margin-bottom:35px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:35px}
-.stat,.panel{background:white;border:1px solid #eae6dd;border-radius:15px;padding:22px}
-.stat small{color:#888}
-.stat strong{display:block;font-size:29px;margin-top:12px}
-.panel h2{font-size:19px;margin-bottom:20px}
-.empty{padding:35px 10px;text-align:center;color:#888}
-button{background:#292820;color:white;border:0;padding:13px 20px;border-radius:9px;font-size:14px;cursor:pointer}
-@media(max-width:600px){.stats{grid-template-columns:1fr}h1{font-size:29px}}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+header{height:76px;padding:0 max(5%,calc((100% - 1180px)/2));display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:rgba(255,255,255,.72);backdrop-filter:blur(14px)}
+.logo{font-size:21px;font-weight:750;letter-spacing:-.8px}.logo span{color:var(--gold)}
+.header-right{font-size:12px;color:var(--muted);letter-spacing:.04em}
+main{max-width:1180px;margin:48px auto;padding:0 24px 70px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:30px}
+.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.15em;color:var(--gold);font-weight:700;margin-bottom:12px}
+h1{font-size:34px;letter-spacing:-1.3px;font-weight:650}.subtitle{color:var(--muted);font-size:14px;margin-top:9px}
+button{font:inherit;cursor:pointer;border:0}
+.primary{background:var(--ink);color:#fff;padding:13px 19px;border-radius:10px;font-size:13px;transition:.2s}
+.primary:hover{background:#494638;transform:translateY(-1px)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:26px}
+.stat,.panel{background:var(--paper);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}
+.stat{padding:20px 21px}.stat-label{font-size:12px;color:var(--muted)}.stat-value{font-size:29px;font-weight:650;letter-spacing:-1px;margin-top:13px}.stat-note{font-size:11px;color:#aaa397;margin-top:4px}
+.panel{padding:24px}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+h2{font-size:17px;font-weight:650;letter-spacing:-.3px}
+.count{font-size:11px;color:var(--muted);background:#f5f3ee;padding:6px 9px;border-radius:20px}
+.toolbar{display:flex;gap:10px;margin-bottom:17px}
+.search{flex:1;min-width:0;border:1px solid var(--line);border-radius:9px;padding:11px 13px;font-size:13px;outline:none;background:#fff;color:var(--ink)}
+.search:focus,.field input:focus,.field select:focus{border-color:var(--gold)}
+.filter{border:1px solid var(--line);background:white;border-radius:9px;padding:0 12px;color:var(--ink);font-size:12px;max-width:180px}
+.project-list{display:flex;flex-direction:column}
+.project{display:grid;grid-template-columns:minmax(150px,1.5fr) minmax(100px,1fr) minmax(95px,.8fr) auto;gap:15px;align-items:center;padding:17px 2px;border-top:1px solid #f0ede7}
+.project:first-child{border-top:0}
+.project-name{font-size:13px;font-weight:650}.project-client{font-size:11px;color:var(--muted);margin-top:5px}
+.project-type,.project-date{font-size:12px;color:#777367}
+.status{display:inline-flex;align-items:center;width:max-content;padding:6px 9px;border-radius:20px;font-size:10px;font-weight:600;background:#f3f0e9;color:#77705f}
+.status.work{background:#edf3ee;color:#547b60}.status.done{background:#edf1f5;color:#637b91}.status.wait{background:#f8f1e6;color:#a27b3e}
+.actions{display:flex;gap:6px}.icon-btn{background:transparent;color:#8e897d;padding:7px;border-radius:7px;font-size:12px}.icon-btn:hover{background:#f4f1eb;color:var(--ink)}
+.empty{text-align:center;padding:55px 15px;color:var(--muted);font-size:13px}.empty strong{display:block;color:var(--ink);font-size:15px;margin-bottom:8px;font-weight:600}
+.modal-backdrop{position:fixed;inset:0;background:rgba(27,26,22,.38);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:18px;z-index:10}
+.modal-backdrop.open{display:flex}
+.modal{width:100%;max-width:510px;background:#fff;border-radius:17px;padding:27px;box-shadow:0 25px 80px rgba(0,0,0,.16);max-height:92vh;overflow:auto}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.close{background:#f4f2ed;border-radius:8px;width:31px;height:31px;color:#777}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}.field label{font-size:11px;color:#777367}
+.field input,.field select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:9px;font:inherit;font-size:13px;outline:none;background:#fff;color:var(--ink)}
+.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:23px}.secondary{background:#f3f1eb;color:#625e53;padding:12px 16px;border-radius:9px;font-size:12px}
+.notice{font-size:11px;color:#aaa397;margin-top:17px}
+@media(max-width:760px){main{margin:32px auto;padding:0 16px 50px}.stats{grid-template-columns:repeat(2,1fr)}.top{align-items:flex-start;flex-direction:column}.top .primary{width:100%}.project{grid-template-columns:1fr auto;gap:8px}.project-type,.project-date{font-size:11px}.project-meta{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.project .actions{grid-column:2;grid-row:1}.project-info{grid-column:1}.project-meta{grid-column:1}.project-status{grid-column:2;grid-row:2;justify-self:end}.filter{max-width:135px}.panel{padding:18px}.header-right{font-size:10px}}
+@media(max-width:390px){.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.toolbar{flex-direction:column}.filter{max-width:none;padding:11px}}
 </style>
 </head>
 <body>
-<header>
-<div class="logo">SiteBasta<span>.</span> Build</div>
-<div>Рабочее пространство</div>
-</header>
+<header><div class="logo">SiteBasta<span>.</span> Build</div><div class="header-right">ВНУТРЕННЯЯ СИСТЕМА · 01</div></header>
 <main>
-<h1>Панель управления</h1>
-<p class="sub">Производство сайтов. Проекты. Клиенты. Рост.</p>
-<section class="stats">
-<div class="stat"><small>Всего проектов</small><strong>0</strong></div>
-<div class="stat"><small>В работе</small><strong>0</strong></div>
-<div class="stat"><small>Завершено</small><strong>0</strong></div>
-</section>
-<section class="panel">
-<h2>Последние проекты</h2>
-<div class="empty">Пока проектов нет.<br><br>Здесь будут отображаться твои заказы.</div>
-<button onclick="alert('Модуль создания проектов скоро появится')">+ Новый проект</button>
-</section>
+  <div class="top">
+    <div><div class="eyebrow">Рабочее пространство</div><h1>Панель управления</h1><p class="subtitle">Производство сайтов. Проекты. Клиенты. Рост.</p></div>
+    <button class="primary" id="addBtn">＋ Новый проект</button>
+  </div>
+  <section class="stats">
+    <div class="stat"><div class="stat-label">Всего проектов</div><div class="stat-value" id="total">0</div><div class="stat-note">Все заказы</div></div>
+    <div class="stat"><div class="stat-label">В работе</div><div class="stat-value" id="active">0</div><div class="stat-note">Активное производство</div></div>
+    <div class="stat"><div class="stat-label">Завершено</div><div class="stat-value" id="completed">0</div><div class="stat-note">Готовые проекты</div></div>
+    <div class="stat"><div class="stat-label">Сумма заказов</div><div class="stat-value" id="revenue">0 ₸</div><div class="stat-note">Общая стоимость проектов</div></div>
+  </section>
+  <section class="panel">
+    <div class="panel-head"><h2>Проекты</h2><span class="count" id="projectCount">0 проектов</span></div>
+    <div class="toolbar"><input class="search" id="search" placeholder="Поиск по клиенту или проекту…"><select class="filter" id="filter"><option value="all">Все статусы</option><option value="Новый">Новый</option><option value="В работе">В работе</option><option value="Ожидает клиента">Ожидает клиента</option><option value="Завершён">Завершён</option></select></div>
+    <div class="project-list" id="projectList"></div>
+    <div class="notice">Данные сохраняются в памяти этого браузера на устройстве.</div>
+  </section>
 </main>
+<div class="modal-backdrop" id="modal">
+  <div class="modal">
+    <div class="modal-head"><h2 id="modalTitle">Новый проект</h2><button class="close" id="closeBtn">✕</button></div>
+    <form id="projectForm">
+      <div class="form-grid">
+        <div class="field full"><label for="client">Клиент / компания *</label><input id="client" required placeholder="Например, Beauty Studio"></div>
+        <div class="field full"><label for="name">Название проекта *</label><input id="name" required placeholder="Сайт салона красоты"></div>
+        <div class="field"><label for="type">Тип сайта</label><select id="type"><option>Сайт-визитка</option><option>Лендинг</option><option>Полноценный сайт</option><option>Интернет-магазин</option><option>Каталог</option><option>Другое</option></select></div>
+        <div class="field"><label for="price">Стоимость, ₸</label><input id="price" type="number" min="0" placeholder="12000"></div>
+        <div class="field"><label for="deadline">Дедлайн</label><input id="deadline" type="date"></div>
+        <div class="field"><label for="status">Статус</label><select id="status"><option>Новый</option><option>В работе</option><option>Ожидает клиента</option><option>Завершён</option></select></div>
+      </div>
+      <div class="modal-actions"><button type="button" class="secondary" id="cancelBtn">Отмена</button><button type="submit" class="primary">Сохранить проект</button></div>
+    </form>
+  </div>
+</div>
+<script>
+const KEY='sitebasta_build_projects_v1';
+let projects=JSON.parse(localStorage.getItem(KEY)||'[]');
+let editingId=null;
+const $=id=>document.getElementById(id);
+const money=n=>new Intl.NumberFormat('ru-RU').format(Number(n)||0)+' ₸';
+const save=()=>localStorage.setItem(KEY,JSON.stringify(projects));
+function render(){
+  const total=projects.length,active=projects.filter(p=>p.status==='В работе'||p.status==='Новый').length,done=projects.filter(p=>p.status==='Завершён').length,sum=projects.reduce((a,p)=>a+(Number(p.price)||0),0);
+  $('total').textContent=total;$('active').textContent=active;$('completed').textContent=done;$('revenue').textContent=money(sum);$('projectCount').textContent=total+' '+(total===1?'проект':total>1&&total<5?'проекта':'проектов');
+  const q=$('search').value.trim().toLowerCase(),f=$('filter').value;
+  const shown=projects.filter(p=>(f==='all'||p.status===f)&&[p.client,p.name,p.type].some(v=>(v||'').toLowerCase().includes(q))).sort((a,b)=>b.created-a.created);
+  const list=$('projectList');
+  if(!shown.length){list.innerHTML=projects.length?'<div class="empty"><strong>Ничего не найдено</strong>Измени запрос или фильтр.</div>':'<div class="empty"><strong>Пока проектов нет</strong>Добавь первый заказ, чтобы начать вести производство.</div>';return}
+  list.innerHTML=shown.map(p=>{
+    const cls=p.status==='В работе'?'work':p.status==='Завершён'?'done':p.status==='Ожидает клиента'?'wait':'';
+    const date=p.deadline?new Date(p.deadline+'T00:00:00').toLocaleDateString('ru-RU'):'Без дедлайна';
+    return '<article class="project"><div class="project-info"><div class="project-name">'+esc(p.name)+'</div><div class="project-client">'+esc(p.client)+'</div></div><div class="project-meta"><span class="project-type">'+esc(p.type)+'</span><span class="project-date">'+date+'</span></div><span class="status '+cls+' project-status">'+esc(p.status)+'</span><div class="actions"><button class="icon-btn" data-edit="'+p.id+'" aria-label="Редактировать">Изменить</button><button class="icon-btn" data-delete="'+p.id+'" aria-label="Удалить">Удалить</button></div></article>';
+  }).join('');
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function openModal(p=null){
+  editingId=p?p.id:null;$('modalTitle').textContent=p?'Редактировать проект':'Новый проект';
+  $('client').value=p?.client||'';$('name').value=p?.name||'';$('type').value=p?.type||'Сайт-визитка';$('price').value=p?.price??'';$('deadline').value=p?.deadline||'';$('status').value=p?.status||'Новый';
+  $('modal').classList.add('open');setTimeout(()=>$('client').focus(),50);
+}
+function closeModal(){$('modal').classList.remove('open');$('projectForm').reset();editingId=null;}
+$('addBtn').addEventListener('click',()=>openModal());
+$('closeBtn').addEventListener('click',closeModal);$('cancelBtn').addEventListener('click',closeModal);
+$('modal').addEventListener('click',e=>{if(e.target===$('modal'))closeModal()});
+$('search').addEventListener('input',render);$('filter').addEventListener('change',render);
+$('projectList').addEventListener('click',e=>{
+  const edit=e.target.closest('[data-edit]'),del=e.target.closest('[data-delete]');
+  if(edit){const p=projects.find(x=>x.id===edit.dataset.edit);if(p)openModal(p)}
+  if(del){const p=projects.find(x=>x.id===del.dataset.delete);if(p&&confirm('Удалить проект «'+p.name+'»?')){projects=projects.filter(x=>x.id!==p.id);save();render()}}
+});
+$('projectForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const data={client:$('client').value.trim(),name:$('name').value.trim(),type:$('type').value,price:Number($('price').value)||0,deadline:$('deadline').value,status:$('status').value};
+  if(editingId){projects=projects.map(p=>p.id===editingId?{...p,...data}:p)}
+  else{projects.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),...data,created:Date.now()})}
+  save();closeModal();render();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+render();
+</script>
 </body>
 </html>
