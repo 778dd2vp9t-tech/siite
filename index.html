@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SiteBasta Build</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f5f3ee;color:#292820}
+header{padding:25px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e5e0d6}
+.logo{font-size:23px;font-weight:700;letter-spacing:-1px}
+.logo span{color:#b3945b}
+main{max-width:1100px;margin:55px auto;padding:0 22px}
+h1{font-size:36px;margin-bottom:12px}
+.sub{color:#858176;margin-bottom:35px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:35px}
+.stat,.panel{background:white;border:1px solid #eae6dd;border-radius:15px;padding:22px}
+.stat small{color:#888}
+.stat strong{display:block;font-size:29px;margin-top:12px}
+.panel h2{font-size:19px;margin-bottom:20px}
+.empty{padding:35px 10px;text-align:center;color:#888}
+button{background:#292820;color:white;border:0;padding:13px 20px;border-radius:9px;font-size:14px;cursor:pointer}
+@media(max-width:600px){.stats{grid-template-columns:1fr}h1{font-size:29px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">SiteBasta<span>.</span> Build</div>
+<div>Рабочее пространство</div>
+</header>
+<main>
+<h1>Панель управления</h1>
+<p class="sub">Производство сайтов. Проекты. Клиенты. Рост.</p>
+<section class="stats">
+<div class="stat"><small>Всего проектов</small><strong>0</strong></div>
+<div class="stat"><small>В работе</small><strong>0</strong></div>
+<div class="stat"><small>Завершено</small><strong>0</strong></div>
+</section>
+<section class="panel">
+<h2>Последние проекты</h2>
+<div class="empty">Пока проектов нет.<br><br>Здесь будут отображаться твои заказы.</div>
+<button onclick="alert('Модуль создания проектов скоро появится')">+ Новый проект</button>
+</section>
+</main>
+</body>
+</html>
